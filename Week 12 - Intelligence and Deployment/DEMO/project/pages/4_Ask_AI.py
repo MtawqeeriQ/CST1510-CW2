@@ -15,15 +15,27 @@ st.set_page_config(page_title="Ask AI", layout="wide")
 require_login()
 
 
+MIN_KEY_LENGTH = 20        # real Groq/OpenAI keys are much longer than this
+
+
+def looks_like_a_key(value):
+    """Reject empty values and obvious placeholders such as 'paste-your-key-here'."""
+    if not isinstance(value, str):
+        return False
+    value = value.strip()
+    return len(value) >= MIN_KEY_LENGTH and not value.startswith("paste-")
+
+
 def find_api_key():
     """Look in an environment variable first, then in .streamlit/secrets.toml."""
     key = os.environ.get("AI_API_KEY")
-    if key:
-        return key
+    if looks_like_a_key(key):
+        return key.strip()
     try:
-        return st.secrets["AI_API_KEY"]
+        key = st.secrets["AI_API_KEY"]
     except Exception:          # no secrets file, or no such key
         return None
+    return key.strip() if looks_like_a_key(key) else None
 
 
 st.title("Ask AI about your data")

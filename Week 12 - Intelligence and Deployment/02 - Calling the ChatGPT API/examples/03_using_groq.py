@@ -10,27 +10,31 @@ Run:  python 03_using_groq.py
 
 import os
 
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 
 api_key = os.environ.get("AI_API_KEY")
 
-if api_key is None:
+if not api_key:
     print("No AI_API_KEY set - nothing was sent. The code would be:")
     print("""
     client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": "Explain what a hash is in one sentence."}],
     )
     print(response.choices[0].message.content)
     """)
 else:
-    client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": "Explain what a hash is in one sentence."}],
-    )
-    print(response.choices[0].message.content)
+    try:
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[{"role": "user", "content": "Explain what a hash is in one sentence."}],
+        )
+        print(response.choices[0].message.content)
+    except OpenAIError as error:
+        print("The AI service rejected the request:", error)
+        print("Check that AI_API_KEY is a real Groq key (it starts with gsk_).")
 
 
 # --- TRY IT ------------------------------------------------------------------
@@ -38,3 +42,5 @@ else:
 #    Nothing else in the program changes.
 # 2. If you see a "model not found" error, model names change over time. Check
 #    the provider's current model list and use a current name.
+# 3. Groq retired llama-3.3-70b-versatile in August 2026; openai/gpt-oss-120b
+#    is its replacement.

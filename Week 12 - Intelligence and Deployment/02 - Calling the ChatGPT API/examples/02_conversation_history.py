@@ -29,18 +29,23 @@ def ask(client, user_text):
 
 
 api_key = os.environ.get("AI_API_KEY")
-if api_key is None:
+if not api_key:
     print("No AI_API_KEY set - here is the shape without calling it:")
     print("messages starts as:", messages)
     print("each ask() call appends a user message, then the reply, in order")
 else:
-    from openai import OpenAI
-    client = OpenAI(api_key=api_key)
+    from openai import OpenAI, OpenAIError
 
-    print(ask(client, "In one word, what is 2+2?"))
-    print(ask(client, "Now double that number."))     # only works BECAUSE
+    try:
+        client = OpenAI(api_key=api_key)
+
+        print(ask(client, "In one word, what is 2+2?"))
+        print(ask(client, "Now double that number."))     # only works BECAUSE
                                                           # of the history above
-    print(messages)     # the whole conversation, growing with every turn
+        print(messages)     # the whole conversation, growing with every turn
+    except OpenAIError as error:
+        print("The AI service rejected the request:", error)
+        print("Check that AI_API_KEY is a real OpenAI key, then run this file again.")
 
 
 # --- TRY IT ------------------------------------------------------------------

@@ -9,8 +9,10 @@ Run:  python 01_the_chat_completions_api.py
 
 import os
 
+from openai import OpenAI, OpenAIError
+
 api_key = os.environ.get("AI_API_KEY")
-if api_key is None:
+if not api_key:
     print("No AI_API_KEY set - showing the code shape without calling it.")
     print("""
     from openai import OpenAI
@@ -28,8 +30,6 @@ if api_key is None:
     print(response.choices[0].message.content)
     """)
 else:
-    from openai import OpenAI
-
     # --- 1. Create the client once, with your key -----------------------
     client = OpenAI(api_key=api_key)
 
@@ -37,17 +37,20 @@ else:
     # "system" sets the assistant's behaviour. "user" is the actual question.
     # "assistant" (not used here) would be a previous reply, for a conversation.
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": "You are a concise ops assistant."},
-            {"role": "user", "content": "Summarise: 2 of 5 repos are over limit."},
-        ],
-    )
-
-    # --- 3. The reply text is nested - this exact path, every time -------
-
-    print(response.choices[0].message.content)
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": "You are a concise ops assistant."},
+                {"role": "user", "content": "Summarise: 2 of 5 repos are over limit."},
+            ],
+        )
+    except OpenAIError as error:
+        print("The AI service rejected the request:", error)
+        print("Check that AI_API_KEY is a real OpenAI key, then run this file again.")
+    else:
+        # --- 3. The reply text is nested - this exact path, every time -------
+        print(response.choices[0].message.content)
 
 
 # --- Same idea, three fields --------------------------------------------------
