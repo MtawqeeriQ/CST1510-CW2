@@ -33,6 +33,16 @@ for pattern, reason in GITIGNORE_EXPLAINED.items():
 #   2. Generate a new one
 #   3. THEN worry about cleaning the repository history, if you need to
 
+# Your turn (W09T04 cell 22): name one place you would go to revoke a leaked API
+# key for a service you use. One answer: the provider's own dashboard, where
+# the key was created. For example:
+REVOKE_EXAMPLES = {
+    "OpenAI": "platform.openai.com -> API keys -> revoke the leaked key",
+    "GitHub": "Settings -> Developer settings -> Personal access tokens -> revoke",
+}
+for service, where_to_go in REVOKE_EXAMPLES.items():
+    print(f"Revoke a leaked {service} key at: {where_to_go}")
+
 
 # --- 4. Checking what you are about to commit, before you do -----------
 # `git status` shows what changed. `git diff --staged` shows the actual
@@ -46,3 +56,5 @@ for pattern, reason in GITIGNORE_EXPLAINED.items():
 # 2. Run `git status` in your project and check nothing secret is staged.
 # 3. Explain, in one sentence, why "I deleted the line with the API key in
 #    my next commit" does not undo the leak.
+# 4. Name one place you would go to revoke a leaked API key for a service you
+#    use (for example, the provider's dashboard where the key was created).

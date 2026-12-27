@@ -1,6 +1,16 @@
 import bcrypt
 import streamlit as st
 
+# ---- Section 1 example: a form batches inputs until submit ----
+with st.form("example_register_form"):
+    example_username = st.text_input("Username", key="example_username")
+    example_password = st.text_input("Password", type="password", key="example_password")
+    example_submitted = st.form_submit_button("Register", key="example_register_submit")
+
+if example_submitted:
+    st.success(f"Registered {example_username}.")
+
+# ---- Your turn 1: two inputs and a submit button; show a success message ----
 with st.form("profile_form"):
     first_name = st.text_input("First name")
     team = st.text_input("Team")
@@ -9,6 +19,14 @@ with st.form("profile_form"):
 if saved:
     st.success(f"Saved {first_name} from {team}.")
 
+# ---- Section 2 example: wiring in real bcrypt ----
+def login(username, password, users):
+    hashed = users.get(username)
+    if hashed is None:
+        return False
+    return bcrypt.checkpw(password.encode(), hashed)
+
+
 # ---- Your turn 2: register through the form, then log in as them ----
 st.info(
     "In examples/01_forms_and_session_state.py: run it, register 'sam' with the "
@@ -16,11 +34,35 @@ st.info(
     "same password in the second form - the page then shows 'You are logged in.'"
 )
 
+# ---- Section 3 example: storing the login result in session_state ----
+# if "logged_in" not in st.session_state:
+#     st.session_state.logged_in = False
+# if login_submitted and login(username, password, users):
+#     st.session_state.logged_in = True
+#     st.rerun()
+st.caption(
+    "The login result is stored in st.session_state.logged_in before "
+    "st.rerun() so it survives every rerun."
+)
+
 # ---- Your turn 3: why st.rerun() straight after logged_in = True ----
 st.write(
     "st.rerun() ends this run straight away and re-runs the script from the "
     "top, so the page is redrawn in its logged-in state now, not after the next "
     "click."
+)
+
+# ---- Section 4 example: protecting a page with st.stop() ----
+# def require_login():
+#     if not st.session_state.logged_in:
+#         st.warning("Please log in to see this page.")
+#         st.stop()
+#
+# require_login()
+# st.title("Protected Dashboard")
+st.caption(
+    "A page guard warns and calls st.stop() when not logged in, so nothing "
+    "below it is drawn."
 )
 
 # ---- Your turn 4: the dashboard hidden, then shown ----
@@ -47,6 +89,19 @@ st.caption(
     "st.session_state.get('logged_in', False) instead of ['logged_in'], because "
     "on a first visit the key does not exist yet and the square brackets would "
     "raise KeyError."
+)
+
+# ---- Section 6 example: showing a function's (ok, message) result ----
+# ok, message = login_user(conn, username, password)
+# if ok:
+#     st.session_state["logged_in"] = True
+#     st.session_state["username"] = username
+#     st.rerun()
+# else:
+#     st.error(message)
+st.caption(
+    "register_user() and login_user() return (ok, message); the page sets "
+    "logged_in when ok is True and otherwise shows message with st.error()."
 )
 
 st.subheader("Topic 3 Challenge")

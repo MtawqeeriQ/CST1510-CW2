@@ -18,6 +18,15 @@ left, right = st.columns(2)
 left.metric("Online", 11)
 right.metric("Offline", 1)
 
+# ---- Section 1 example: sidebar, tabs and expander ---------------------
+st.sidebar.selectbox("Region", ["UK", "EU", "US"])
+
+tab1, tab2 = st.tabs(["Overview", "Details"])
+tab1.write("Summary")
+
+with st.expander("Advanced"):
+    st.write("Extra options")
+
 # ---- Your turn 2: page title + st.bar_chart() of a number column --------
 st.caption(
     "st.set_page_config(page_title=...) is the first Streamlit command in this "
@@ -41,6 +50,15 @@ st.caption(
 # st.button("Click me")
 st.button("Click me", key="click_left")
 st.button("Click me", key="click_right")
+
+# ---- Section 2 example: @st.cache_data avoids repeating slow work -------
+@st.cache_data
+def slow_load(n):
+    time.sleep(1)   # pretend this is a real, slow load
+    return pd.DataFrame({"x": range(n)})
+
+
+df = slow_load(5)   # slow once, instant after, for this same n
 
 # ---- Your turn 4: my own cached function ------------------------------
 @st.cache_data
