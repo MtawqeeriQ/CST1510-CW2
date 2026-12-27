@@ -3,6 +3,13 @@
 A small Streamlit app that shows COVID-19 data per country, charts it, and lets a logged-in user ask an AI questions about it.
 Made for CST1510.
 
+## Live app
+
+**https://cst1510-covid-console.streamlit.app/**
+
+Open the link above, choose **Register** on the login screen to make an account, then log in.
+The Ask AI page needs an `AI_API_KEY` in the app's Streamlit Cloud secrets (it is not set on the public deployment, so that page shows a key-needed message).
+
 **Data:** COVID-19 country totals from https://disease.sh/v3/covid-19/countries
 
 ## Run it

@@ -6,6 +6,15 @@
 
 ---
 
+## 🚀 COVID-19 Data Console — Live App (CST1510 CW2)
+
+**Live app:** **https://cst1510-covid-console.streamlit.app/**
+
+The app code is in the [`covid_console/`](covid_console/) folder (login, Data, Dashboard, Manage, Ask AI).
+Open the link, click **Register** to create an account, then log in. See [`covid_console/README.md`](covid_console/README.md) for details.
+
+---
+
 ## 🗂️ Repository Structure
 
 ```text
