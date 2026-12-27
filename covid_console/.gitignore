@@ -3,5 +3,5 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .streamlit/secrets.toml
-DATA/app.db
+*.db
 DATA/users.txt

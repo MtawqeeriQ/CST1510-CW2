@@ -35,6 +35,16 @@ def count_records(conn):
     return cur.fetchone()[0]
 
 
+def ensure_records(conn, csv_path):
+    """Fill the records table from the CSV if it is missing or empty (e.g. a fresh clone)."""
+    try:
+        if count_records(conn) > 0:
+            return
+    except Exception:
+        pass
+    load_csv(conn, csv_path)
+
+
 def _check_column(conn, column):
     """A ? can protect a value but not a column NAME, so names are checked against the real list."""
     if column not in get_columns(conn):

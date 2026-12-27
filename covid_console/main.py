@@ -4,9 +4,12 @@ main.py - Week 11: the home page. Register and log in here.
 Run it:  streamlit run main.py
 """
 
+from pathlib import Path
+
 import streamlit as st
 
 from app_model.db import connect_database
+from app_model.records import ensure_records
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
@@ -16,6 +19,9 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+data_file = Path(__file__).parent / "DATA" / "raw.csv"
+if data_file.exists():
+    ensure_records(conn, data_file)          # fresh clone: fill the table from raw.csv
 
 st.title("CST1510 Data App")
 
