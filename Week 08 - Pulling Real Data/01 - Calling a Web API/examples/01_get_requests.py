@@ -30,6 +30,11 @@ print("Address that was requested:", repos.url)
 for repo in repos.json():
     print(" ", repo["name"], repo["open_issues_count"])
 
+# 5. Headers are metadata about the response, not the requested data
+print("Content-Type:", response.headers.get("Content-Type"))
+for key, value in response.headers.items():
+    print(f"{key}: {value}")
+
 
 # --- TRY IT ------------------------------------------------------------------
 # 1. Change "python" to "psf" and run again.

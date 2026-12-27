@@ -2,6 +2,10 @@
 __pycache__/
 *.pyc
 
+# Virtual environment (local, never commit)
+.venv/
+venv/
+
 # Secrets - never commit these
 *.env
 .streamlit/secrets.toml
